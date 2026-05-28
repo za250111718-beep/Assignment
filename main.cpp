@@ -1,104 +1,65 @@
-#include <iostream>
-using namespace std;
+#include "iostream"
+using namespace std; 
 
-int main() {
+int main () {
 
+    double advertising [] = {23,26,30,34,43,48,52,57,58};
+    double sales [] = {651, 762, 856, 1063, 1190, 1298, 1421, 1440, 1518};
 
-    double AyB = 7;
+    int n = 9;
 
-    double AprimaYB = 3;
-
-    double AyBprima = 2;
-
-
-    double AprimaYBprima = 6;
-
-
-    double total = AyB + AprimaYB + AyBprima + AprimaYBprima;
-
-
-
-
-    double totalA = AyB + AyBprima;
-
-
-    double totalAprima = AprimaYB + AprimaYBprima;
-
-    double totalB = AyB + AprimaYB;
-
-
-    double totalBprima = AyBprima + AprimaYBprima;
-
-    double P_A = totalA / total;
-    double P_Aprima = totalAprima / total;
-
-    double P_B = totalB / total;
-    double P_Bprima = totalBprima / total;
-
-
-  
-
-    double P_AyB = AyB / total;
-
-    double P_AprimaYB = AprimaYB / total;
-
-    double P_AyBprima = AyBprima / total;
-
-    double P_AprimaYBprima = AprimaYBprima / total;
+    double sumX = 0;
+    double sumY = 0;
+    double sumXY = 0;
+    double sumX2 = 0;
+    
+    for (int i = 0; i < n; i++) {
+    
+        sumX = sumX + advertising[i];
+        sumY = sumY + sales [i];
+        sumXY = sumXY + (advertising[i] *sales[i]);
+        sumX2 = sumX2 + (advertising[i]* advertising[i]);
+    }
 
 
 
-    double P_A_dado_B = AyB / totalB;
+    cout << "Suma X " << sumX <<endl;
+    cout << "Suma Y " << sumY <<endl;
+    cout << "Suma XY " << sumXY <<endl;
+    cout << "Suma X^2 " << sumX2 <<endl;
 
+    double B1;
 
-    double P_B_dado_A = AyB / totalA;
+    B1 =  ((n* sumXY) - (sumX * sumY)) / ((n*sumX2) - (sumX * sumX));
+
+    cout << "B1 =" << B1 << endl;
+
+    double B0;
+
+    B0=(sumY - (B1 * sumX)) / n;
+
+    cout << "B0 =" << B0 << endl;
+
+    cout <<endl; 
+    cout << "Ecuacion de Regresion:" <<endl;
+    cout << "y =" <<B0 << "+" <<B1 << "x" << endl;
+
+    double newAdvertising [] = { 60,65,70,80,100};
+
+    cout << endl;
+    cout << "Predicciones:" << endl;
+
+    for (int i = 0; i <5; i++) {
+        
+        double predictedSales;
+        
+        predictedSales = B0 + (B1 * newAdvertising[i]);
+
+        cout << "Advertising:" << newAdvertising [i];
+        cout << "-> Predicted Sales:" ;
+        cout << predictedSales << endl;
+    }
+
 
  
-    double P_Bprima_dado_A = AyBprima / totalA;
-
-    
-    double P_A_dado_Bprima = AyBprima / totalBprima;
-
-
-    cout << " RESULTADOS " << endl;
-    cout << endl;
-
-
-
-    cout << " Probabilidades Marginales " << endl;
-
-    cout << "P(A)  = " << P_A << endl;
-    cout << "P(A') = " << P_Aprima << endl;
-
-    cout << "P(B)  = " << P_B << endl;
-    cout << "P(B') = " << P_Bprima << endl;
-
-    cout << endl;
-
-
-
-    cout << " Probabilidades Conjuntas " << endl;
-
-    cout << "P(A y B)   = " << P_AyB << endl;
-
-    cout << "P(A' y B)  = " << P_AprimaYB << endl;
-
-    cout << "P(A y B')  = " << P_AyBprima << endl;
-
-    cout << "P(A' y B') = " << P_AprimaYBprima << endl;
-
-    cout << endl;
-
-
-    cout << "Probabilidades Condicionales" << endl;
-
-    cout << "P(A|B)   = " << P_A_dado_B << endl;
-
-    cout << "P(B|A)   = " << P_B_dado_A << endl;
-
-    cout << "P(B'|A)  = " << P_Bprima_dado_A << endl;
-
-    cout << "P(A|B')  = " << P_A_dado_Bprima << endl;
-
-    cout << endl; 
 }
